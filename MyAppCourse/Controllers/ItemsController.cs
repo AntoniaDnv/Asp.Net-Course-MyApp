@@ -1,18 +1,27 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MyAppCourse.Data;
 using MyAppCourse.Models;
 
 namespace MyAppCourse.Controllers
 {
     public class ItemsController : Controller
     {
-        public IActionResult Overview()
+        private readonly MyAppContext _context;
+        public ItemsController(MyAppContext context)
         {
-            var item = new ItemViewModel() { Name = "Pizza"};
+            _context = context;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var item = await _context.Items.ToListAsync();
             return View(item);
         }
-        public IActionResult Edit(int id)
+
+        public  IActionResult Create()
         {
-            return Content($"id={id}");
+            return View();
         }
     }
 }
